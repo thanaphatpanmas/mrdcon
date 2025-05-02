@@ -3,8 +3,6 @@
 import { useEffect } from 'react';
 import { RiAlarmWarningFill } from 'react-icons/ri';
 
-import { Button } from '@/components/ui/button';
-
 export default function Error({
   error,
   reset,
@@ -28,9 +26,12 @@ export default function Error({
           <h1 className='mt-8 text-4xl md:text-6xl'>
             Oops, something went wrong!
           </h1>
-          <Button onClick={reset} className='mt-4'>
+          <a
+            onClick={reset}
+            className='mt-10 hover:underline transition duration-200 ease-in-out cursor-pointer'
+          >
             Try again
-          </Button>
+          </a>
         </div>
       </section>
     </main>

@@ -1,5 +1,5 @@
 export const siteConfig = {
-  title: 'FaceID Office',
+  title: 'MRDCON',
   description: '',
-  url: 'https://google.com',
+  url: 'https://mrdcon.com',
 };
