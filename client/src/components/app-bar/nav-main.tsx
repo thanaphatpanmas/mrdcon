@@ -41,7 +41,7 @@ export function NavMain({
               <TooltipTrigger asChild>
                 <Button
                   size='icon'
-                  className='h-9 w-9 shrink-0 group-data-[collapsible=icon]:opacity-0'
+                  className='h-9 w-9 shrink-0'
                   variant='outline'
                 >
                   <Lock />

@@ -1,0 +1,44 @@
+{
+  "user": {
+    "name": "Entrepreneur",
+    "email": "entrepreneur@example.com",
+    "avatar": "/avatars/shadcn.jpg"
+  },
+  "plan": "trial",
+  "projects": [
+    {
+      "id": 1,
+      "name": "Syringe",
+      "componentCount": 20,
+      "requirementCount": 30,
+      "progress": 70,
+      "isStarred": true,
+      "createdAt": "2024-05-01T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Ventilator",
+      "componentCount": 46,
+      "requirementCount": 58,
+      "progress": 25,
+      "isStarred": true,
+      "createdAt": "2024-05-01T10:00:00Z"
+    }
+  ],
+  "trash": [
+    {
+      "id": 3,
+      "name": "Stethoscope",
+      "componentCount": 25,
+      "requirementCount": 40,
+      "progress": 65,
+      "isStarred": false,
+      "createdAt": "2024-05-01T10:00:00Z",
+      "deletedAt": "2024-05-03T10:00:00Z"
+    }
+  ],
+  "starred": [
+    { "id": 1, "name": "Syringe" },
+    { "id": 2, "name": "Ventilator" }
+  ]
+}

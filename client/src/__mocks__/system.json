@@ -1,0 +1,24 @@
+{
+  "plans": {
+    "trial": {
+      "maxProjects": 1,
+      "pricePerMonth": 0,
+      "durationDays": null
+    },
+    "basic": {
+      "maxProjects": 3,
+      "pricePerMonth": 9.99,
+      "durationDays": 30
+    },
+    "pro": {
+      "maxProjects": 7,
+      "pricePerMonth": 19.99,
+      "durationDays": 60
+    },
+    "enterprise": {
+      "maxProjects": 20,
+      "pricePerMonth": 29.99,
+      "durationDays": 90
+    }
+  }
+}

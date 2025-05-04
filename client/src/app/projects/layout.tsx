@@ -2,11 +2,11 @@ import { Metadata } from 'next';
 import * as React from 'react';
 
 export const metadata: Metadata = {
-  title: 'Project',
+  title: 'Projects',
   description: '',
 };
 
-export default function ProjectLayout({
+export default function ProjectsLayout({
   children,
 }: {
   children: React.ReactNode;
