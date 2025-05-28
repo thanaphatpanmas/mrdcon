@@ -1,0 +1,18 @@
+[
+  {
+    "id": 1,
+    "name": "Entrepreneur",
+    "email": "entrepreneur@example.com",
+    "profileImage": "storage/[userId]/profile.jpg",
+    "plan": "trial",
+    "starred": [{ "projectId": 1 }, { "projectId": 2 }]
+  },
+  {
+    "id": 2,
+    "name": "Entrepreneur",
+    "email": "entrepreneur@example.com",
+    "profileImage": "storage/[userId]/profile.jpg",
+    "plan": "trial",
+    "starred": [{ "projectId": 4 }]
+  }
+]

@@ -28,7 +28,7 @@ export default function Error({
           </h1>
           <a
             onClick={reset}
-            className='mt-10 hover:underline transition duration-200 ease-in-out cursor-pointer'
+            className='mt-10 cursor-pointer transition duration-200 ease-in-out hover:underline'
           >
             Try again
           </a>

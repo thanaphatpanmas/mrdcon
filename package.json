@@ -1,0 +1,45 @@
+{
+  "name": "mrdcon",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Medical Device Record Design CONtrol",
+  "license": "CONFORMITYPE",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "format": "prettier -w . && black server --line-length 100",
+    "format:check": "prettier -c . && black --check server",
+    "lint": "pnpm --filter client lint && pnpm lint:py",
+    "lint:py": "black --check server",
+    "prepare": "husky install"
+  },
+  "lint-staged": {
+    "client/**/*.{js,jsx,ts,tsx}": "pnpm --filter client exec eslint --max-warnings=0",
+    "*.{json,md}": [
+      "prettier -w"
+    ]
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^18.6.1",
+    "@commitlint/config-conventional": "^18.6.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^15.5.2",
+    "prettier": "^3.5.3",
+    "prettier-plugin-tailwindcss": "^0.6.11"
+  },
+  "commitlint": {
+    "extends": [
+      "@commitlint/config-conventional"
+    ]
+  },
+  "pnpm": {
+    "ignoredBuiltDependencies": [
+      "unrs-resolver"
+    ],
+    "onlyBuiltDependencies": [
+      "unrs-resolver"
+    ]
+  }
+}

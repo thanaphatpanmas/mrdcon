@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "component_code": "C01",
+    "component_name": "หม้อแปลงไฟฟ้า",
+    "description": "แปลงแรงดันไฟฟ้าจากสูงเป็นต่ำ"
+  },
+  {
+    "id": 2,
+    "component_code": "C02",
+    "component_name": "ระบบป้องกันไฟฟ้าลัดวงจร",
+    "description": "ตัดไฟเมื่อเกิดไฟฟ้าลัดวงจร"
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "Syringe",
+    "componentCount": 20,
+    "requirementCount": 30,
+    "progress": 70,
+    "isStarred": true,
+    "createdAt": "2024-05-01T10:00:00Z",
+    "userId": 1
+  },
+  {
+    "id": 2,
+    "name": "Ventilator",
+    "componentCount": 46,
+    "requirementCount": 58,
+    "progress": 25,
+    "isStarred": false,
+    "createdAt": "2024-05-01T10:00:00Z",
+    "userId": 1
+  }
+]

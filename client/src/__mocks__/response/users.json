@@ -1,0 +1,8 @@
+{
+  "id": 1,
+  "name": "Entrepreneur",
+  "email": "entrepreneur@example.com",
+  "profileImage": "storage/1/profile.jpg",
+  "plan": "trial",
+  "starred": [{ "projectId": 1, "projectName": "Syringe" }]
+}

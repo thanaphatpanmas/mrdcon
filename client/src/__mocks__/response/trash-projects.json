@@ -1,0 +1,13 @@
+[
+  {
+    "id": 3,
+    "name": "Stethoscope",
+    "componentCount": 25,
+    "requirementCount": 40,
+    "progress": 65,
+    "isStarred": false,
+    "createdAt": "2024-05-01T10:00:00Z",
+    "deletedAt": "2024-05-03T10:00:00Z",
+    "userId": 1
+  }
+]
