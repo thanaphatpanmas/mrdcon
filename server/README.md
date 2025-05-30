@@ -91,6 +91,20 @@ poetry env info --path
 
 `Enter interpreter path...`
 
+---
+
+### ⚙️ Alembic Revision ⚙️
+
+```bash
+alembic revision --autogenerate -m "add initial tables"
+```
+
+### 💾 Alembic Upgrade 💾
+
+```bash
+alembic upgrade head
+```
+
 ## 🚀 Compile and run 🚀
 
 #### 🧪 development

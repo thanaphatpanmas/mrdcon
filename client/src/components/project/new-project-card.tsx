@@ -28,10 +28,10 @@ export const NewProjectCard: React.FC = () => {
   return (
     <Card
       onClick={handleNewProject}
-      className='@container/card hidden cursor-pointer transition-shadow hover:shadow-md md:block'
+      className='animate-fade-in hidden cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-lg md:block'
     >
       <CardHeader>
-        <AspectRatio ratio={16 / 9} className='bg-muted rounded-md'>
+        <AspectRatio ratio={16 / 9} className='bg-muted shimmer-bg rounded-md'>
           <Image
             src=''
             alt='Prototype'
@@ -46,7 +46,7 @@ export const NewProjectCard: React.FC = () => {
       </CardHeader>
 
       <CardContent className='flex items-center justify-center md:mt-4'>
-        <div className='bg-primary text-primary-foreground flex size-fit items-center justify-center gap-1 rounded-md px-2 py-1 shadow-md'>
+        <div className='from-primary-500 to-primary-700 text-primary-foreground flex size-fit items-center justify-center gap-1 rounded-md bg-gradient-to-r px-2 py-1 shadow-md transition-all hover:scale-105'>
           <Plus className='size-4 md:size-5' />
           <span className='font-medium'>New Project</span>
         </div>

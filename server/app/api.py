@@ -1,7 +1,16 @@
 from fastapi import APIRouter
-
-from app.configs.app_config import app_config
+from app.routes import (
+    gemini_route,
+    auth_route,
+    project_route,
+    component_route,
+    standard_route,
+)
 
 api_router = APIRouter()
 
-# if app_config.ENVIRONMENT == "local":
+api_router.include_router(gemini_route.router)
+api_router.include_router(auth_route.router)
+api_router.include_router(project_route.router)
+api_router.include_router(component_route.router)
+api_router.include_router(standard_route.router)

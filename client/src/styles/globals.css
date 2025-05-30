@@ -274,3 +274,16 @@ body {
     @apply bg-background text-foreground;
   }
 }
+
+/* shimmering effect background (already defined in theme, just using it) */
+.shimmer-bg {
+  background-image: linear-gradient(
+    to right,
+    #f0f0f0 0%,
+    #e0e0e0 20%,
+    #f0f0f0 40%,
+    #f0f0f0 100%
+  );
+  background-size: 700px 100%;
+  animation: shimmer 1.5s infinite linear;
+}

@@ -35,21 +35,21 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
   const router = useRouter();
 
   const handleClick = () => {
-    router.push(`/projects/${project.name}`);
+    router.push(`/project/${project.name}`);
   };
   return (
     <Card
       onClick={handleClick}
-      className='cursor-pointer transition-shadow hover:shadow-md'
+      className='animate-fade-in cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-xl'
     >
       <CardHeader className='relative pb-2'>
         <Star
           className={clsx(
-            'absolute right-2 top-3 size-4 transition-colors md:size-3',
+            'absolute right-2 top-3 size-4 transition-transform duration-300 hover:scale-125',
             project.isStarred && 'fill-yellow-400 text-yellow-400',
           )}
         />
-        <AspectRatio ratio={16 / 9} className='bg-muted'>
+        <AspectRatio ratio={16 / 9} className='bg-muted shimmer-bg rounded-md'>
           <Image
             src=''
             alt='Prototype'
@@ -64,7 +64,7 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
           Project description
         </CardDescription>
       </CardHeader>
-      <CardContent className='flex flex-col gap-1'>
+      <CardContent className='text-muted-foreground flex flex-col gap-1'>
         <CardDescription className='flex items-center gap-2'>
           <LayoutDashboardIcon className='size-4' />
           Components: {project.componentCount}
