@@ -10,6 +10,7 @@ sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
 
 from app.configs.app_config import app_config
 from app.database.base import Base
+from app.models.models import *
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.

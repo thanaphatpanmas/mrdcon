@@ -38,7 +38,7 @@ async def generate_content_upload(
         raise HTTPException(status_code=400, detail="No prompt or image provided.")
 
     try:
-        model = genai.GenerativeModel("gemini-1.5-flash")
+        model = genai.GenerativeModel(app_config.GEMINI_MODEL)
         response = await model.generate_content_async(contents)
 
         if response.text:

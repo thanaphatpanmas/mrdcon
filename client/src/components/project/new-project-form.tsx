@@ -1,7 +1,9 @@
-import { motion } from 'framer-motion';
-import { DownloadIcon, Minus, Plus } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { DownloadIcon, Loader2, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
+import logger from '@/lib/logger';
 
 import {
   getStepStates,
@@ -20,9 +22,17 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 
+import { createProject } from '@/app/api/project/route';
+
 const itemVariantsY = {
   hidden: { opacity: 0, y: 50 },
   show: { opacity: 1, y: 0, transition: { duration: 0.4, ease: 'easeOut' } },
+};
+
+const slideUpVariants = {
+  hidden: { opacity: 0, y: 50 },
+  visible: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -30 },
 };
 
 interface NewProjectFormProps {
@@ -34,6 +44,7 @@ export const NewProjectForm = ({
   containerVariants,
   itemVariants,
 }: NewProjectFormProps) => {
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const [name, setName] = useState('');
   const [functions, setFunctions] = useState(['']);
   const [components, setComponents] = useState(['']);
@@ -42,6 +53,7 @@ export const NewProjectForm = ({
   const [inputConfirmed, setInputConfirmed] = useState(false);
   const [docConfirmed, setDocConfirmed] = useState(false);
   const [resultText, setResultText] = useState('');
+  const [loading, setLoading] = useState(false);
 
   const steps = getStepStates(
     name,
@@ -60,10 +72,29 @@ export const NewProjectForm = ({
     }
   };
 
-  const handleInputConfirm = () => {
+  const handleInputConfirm = async () => {
+    if (!name || !functions || !components || !image) return;
+
     const text = `ชื่ออุปกรณ์: ${name}\n\nการทำงาน:\n${functions.join('\n')}\n\nส่วนประกอบ:\n${components.join('\n')}`;
-    setResultText(text);
+    logger(text);
     setInputConfirmed(true);
+    setLoading(true);
+
+    try {
+      const result = await createProject({
+        name,
+        functions: functions.filter((f) => f.trim() !== ''),
+        components: components.filter((c) => c.trim() !== ''),
+        image,
+      });
+
+      setResultText(result.doc);
+      logger('สร้างโปรเจกต์สำเร็จ', result);
+    } catch (error) {
+      logger(error, 'สร้างโปรเจกต์ไม่สำเร็จ');
+    } finally {
+      setLoading(false);
+    }
   };
 
   const addField = (list: string[], setList: (value: string[]) => void) => {
@@ -92,6 +123,15 @@ export const NewProjectForm = ({
     setList(newList);
   };
 
+  useEffect(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    requestAnimationFrame(() => {
+      textarea.style.height = 'auto';
+      textarea.style.height = textarea.scrollHeight + 'px';
+    });
+  }, [resultText]);
   return (
     <motion.div
       initial='hidden'
@@ -260,20 +300,69 @@ export const NewProjectForm = ({
         </motion.div>
       )}
 
-      {/* ผลลัพธ์เอกสาร */}
-      {inputConfirmed && (
-        <motion.div variants={itemVariantsY}>
-          <Card>
-            <CardHeader>
-              <CardTitle>ตัวอย่างเอกสาร</CardTitle>
-            </CardHeader>
-            <CardDescription className='sr-only'></CardDescription>
-            <CardContent className='space-y-4'>
-              <Textarea rows={8} value={resultText} readOnly />
-            </CardContent>
-          </Card>
+      {inputConfirmed && imagePreview && (
+        <motion.div
+          variants={itemVariantsY}
+          className='flex items-center justify-center'
+        >
+          <Button
+            onClick={handleInputConfirm}
+            className='animate-fade-in transition-transform duration-300 hover:scale-105 hover:shadow-lg'
+          >
+            เปลี่ยนแปลงข้อมูล
+          </Button>
         </motion.div>
       )}
+
+      {/* ผลลัพธ์เอกสาร */}
+      <AnimatePresence mode='wait'>
+        {inputConfirmed &&
+          (loading ? (
+            <motion.div
+              key='loading'
+              variants={slideUpVariants}
+              initial='hidden'
+              animate='visible'
+              exit='exit'
+              transition={{ duration: 0.4, ease: 'easeInOut' }}
+              className='flex items-center justify-center'
+            >
+              <Card className='size-fit'>
+                <CardHeader className='flex items-center justify-center'>
+                  <CardTitle>กำลังสร้างเอกสาร</CardTitle>
+                </CardHeader>
+                <CardContent className='flex items-center justify-center space-x-4'>
+                  <Loader2 className='h-6 w-6 animate-spin text-muted-foreground' />
+                  <span className='text-sm text-muted-foreground'>
+                    กำลังสร้างเอกสาร โปรดรอสักครู่...
+                  </span>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ) : (
+            <motion.div
+              key='result'
+              variants={slideUpVariants}
+              initial='hidden'
+              animate='visible'
+              exit='exit'
+            >
+              <Card>
+                <CardHeader>
+                  <CardTitle>ตัวอย่างเอกสาร</CardTitle>
+                </CardHeader>
+                <CardContent className='space-y-4'>
+                  <Textarea
+                    ref={textareaRef}
+                    value={resultText}
+                    readOnly
+                    className='resize-none overflow-hidden'
+                  />
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+      </AnimatePresence>
 
       {/* ยืนยันเอกสาร */}
       {!docConfirmed && inputConfirmed && (

@@ -1,9 +1,7 @@
-from fastapi import APIRouter, Depends, HTTPException, File, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, File, UploadFile, Form
 from sqlalchemy.orm import Session
 from typing import List
 
-import shutil
-import uuid
 import os
 
 from app.models.models import User
@@ -12,41 +10,68 @@ from app.security import get_current_user
 from app.schemas.project_schema import ProjectCreate, ProjectUpdate, ProjectOut
 from app.crud import project_crud as crud
 from app.database.session import get_db
-from app.configs.app_config import app_config
+
+from app.services.gemini_service import GeminiService
 
 router = APIRouter(prefix="/projects", tags=["Projects"])
 
-
-@router.post("/upload-image/{project_id}")
-def upload_project_image(
-    project_id: int, file: UploadFile = File(...), db: Session = Depends(get_db)
-):
-    project = crud.get_project(db, project_id)
-    if not project:
-        raise HTTPException(status_code=404, detail="Project not found")
-
-    ext = os.path.splitext(file.filename)[1]
-    filename = f"{uuid.uuid4().hex}{ext}"
-    file_path = os.path.join(app_config.STORAGE_PROJECTS_DIR, filename)
-
-    os.makedirs(app_config.STORAGE_PROJECTS_DIR, exist_ok=True)
-    with open(file_path, "wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
-
-    project.image_path = file_path
-    db.commit()
-    db.refresh(project)
-
-    return {"image_path": project.image_path}
+# TODO: POST เก็บข้อมูล name, functions, components, prototype_image ลงฐานข้อมูล เมื่อเก็บข้อมูลเสร็จ อัพเดต progress และเรียกใช้ GeminiService ส่งข้อมูล name, functions, components, prototype_image ให้ gemini จากนั้น gemini จะส่งข้อมูลเป็น text กลับมา นำ text มาเก็บเป็น doc เป็นอัน POST สำเร็จ
+# TODO: PUT แก้ไขข้อมูลได้และเรียกใช้ GeminiService ส่งข้อมูล name, functions, components, prototype_image ให้ gemini จากนั้น gemini จะส่งข้อมูลเป็น text กลับมา เป็นอัน PUT สำเร็จ
+# TODO: API สำหรับนำข้อมูล doc
 
 
 @router.post("/", response_model=ProjectOut)
-def create_project(
-    project_in: ProjectCreate,
+async def create_project(
+    name: str = Form(...),
+    functions: List[str] = Form(...),
+    components: List[str] = Form(...),
+    prototype_image: UploadFile = File(...),
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return crud.create_project(db, project_in, current_user.id)
+    # * 1. อ่านข้อมูลรูป
+    ext = prototype_image.filename.split(".")[-1]
+    image_bytes = await prototype_image.read()
+
+    # * 2. เซฟไฟล์รูปลง storage
+    # ? UUID filename = f"{uuid.uuid4()}.{ext}"
+    filename = f"prototype_image.{ext}"
+    user_folder = f"storage/{current_user.id}"
+    os.makedirs(user_folder, exist_ok=True)
+
+    file_path = os.path.join(user_folder, filename)
+    with open(file_path, "wb") as f:
+        f.write(image_bytes)
+
+    # * 3. สร้าง Project
+    project_data = ProjectCreate(name=name, functions=functions, components=components)
+    project = crud.create_project(db, project_in=project_data, user_id=current_user.id)
+
+    # * 4. อัพเดตรูปภาพและ progress
+    project.prototype_image = file_path
+    project.progress = 66
+    db.commit()
+
+    # * 5. เรียก Gemini
+    service = GeminiService(name, functions, components, image_bytes)
+    result = await service.call_gemini()
+
+    # * 6. อัพเดต doc และ progress
+    project.doc = result
+    project.progress = 83
+    db.commit()
+    db.refresh(project)
+
+    return project
+
+
+# @router.post("/", response_model=ProjectOut)
+# def _create_project(
+#     project_in: ProjectCreate,
+#     db: Session = Depends(get_db),
+#     current_user: User = Depends(get_current_user),
+# ):
+#     return crud.create_project(db, project_in, current_user.id)
 
 
 @router.get("/user/{user_id}", response_model=List[ProjectOut])

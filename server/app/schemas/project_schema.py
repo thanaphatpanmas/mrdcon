@@ -1,27 +1,30 @@
 from pydantic import BaseModel
-from typing import Optional
-from datetime import datetime
+from typing import List, Optional
 
 
 class ProjectBase(BaseModel):
     name: str
-    description: str
-    is_starred: Optional[bool] = False
-    progress: Optional[int] = 0
-    image_path: Optional[str] = None
+    functions: List[str]
+    components: List[str]
 
 
 class ProjectCreate(ProjectBase):
     pass
 
 
-class ProjectUpdate(ProjectBase):
-    pass
+class ProjectUpdate(BaseModel):
+    name: Optional[str]
+    functions: Optional[List[str]]
+    components: Optional[List[str]]
+    prototype_image: Optional[str]
+    doc: Optional[str]
+    progress: Optional[int]
 
 
 class ProjectOut(ProjectBase):
     id: int
-    user_id: int
-    created_at: Optional[datetime]
+    prototype_image: Optional[str]
+    doc: Optional[str]
+    progress: int
 
     model_config = {"from_attributes": True}

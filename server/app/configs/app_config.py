@@ -32,6 +32,10 @@ class AppConfig(BaseSettings):
     BACKEND_URL: Annotated[list[AnyUrl] | str, BeforeValidator(parse_cors)] = []
 
     GEMINI_API_KEY: str
+    GEMINI_MODEL: str = "gemini-1.5-flash"
+
+    PROMPT_TEMPLATE: str = "prompt_template.txt"
+
     POSTGRES_SERVER: str = "localhost"
     POSTGRES_PORT: int = 5432
     POSTGRES_DB: str
