@@ -11,14 +11,17 @@
   "scripts": {
     "format": "prettier -w . && black server --line-length 100",
     "format:check": "prettier -c . && black --check server",
-    "lint": "pnpm --filter client lint && pnpm lint:py",
-    "lint:py": "black --check server",
+    "lint": "pnpm format && pnpm --filter client lint && pnpm lint:py",
+    "lint:py": "ruff format server && ruff check server --fix",
     "prepare": "husky install"
   },
   "lint-staged": {
     "client/**/*.{js,jsx,ts,tsx}": "pnpm --filter client exec eslint --max-warnings=0",
-    "*.{json,md}": [
+    "*.{json,css,scss,md}": [
       "prettier -w"
+    ],
+    "server/**/*.py": [
+      "black"
     ]
   },
   "devDependencies": {

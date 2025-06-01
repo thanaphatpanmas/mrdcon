@@ -2,7 +2,6 @@
 
 import { Lock, Plus } from 'lucide-react';
 import Image from 'next/image';
-import { useRouter } from 'next/navigation';
 
 import { AspectRatio } from '@/components/ui/aspect-ratio';
 import { Button } from '@/components/ui/button';
@@ -20,23 +19,19 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip';
 
-export const NewProjectCard: React.FC = () => {
-  const router = useRouter();
-  const handleNewProject = () => {
-    router.push('/new-project');
-  };
+export const NewProjectCard = ({ onSwitch }: { onSwitch: () => void }) => {
   return (
     <Card
-      onClick={handleNewProject}
+      onClick={onSwitch}
       className='animate-fade-in hidden cursor-pointer transition-transform duration-300 hover:scale-105 hover:shadow-lg md:block'
     >
       <CardHeader>
-        <AspectRatio ratio={16 / 9} className='bg-muted shimmer-bg rounded-md'>
+        <AspectRatio ratio={16 / 9} className='shimmer-bg rounded-md bg-muted'>
           <Image
-            src=''
+            src='/images/new-project.png'
             alt='Prototype'
             fill
-            className='rounded-md object-cover'
+            className='size-full rounded-md object-fill shadow-md'
           />
         </AspectRatio>
         <CardTitle className='sr-only'>New Project</CardTitle>
@@ -46,9 +41,9 @@ export const NewProjectCard: React.FC = () => {
       </CardHeader>
 
       <CardContent className='flex items-center justify-center md:mt-4'>
-        <div className='from-primary-500 to-primary-700 text-primary-foreground flex size-fit items-center justify-center gap-1 rounded-md bg-gradient-to-r px-2 py-1 shadow-md transition-all hover:scale-105'>
+        <div className='flex size-fit items-center justify-center gap-1 rounded-md bg-gradient-to-r from-primary-500 to-primary-700 px-2 py-1 text-primary-foreground shadow-md transition-all hover:scale-105'>
           <Plus className='size-4 md:size-5' />
-          <span className='font-medium'>New Project</span>
+          <span className='font-medium'>เพิ่ม โปรเจกต์ใหม่ !</span>
         </div>
       </CardContent>
 
@@ -65,11 +60,14 @@ export const NewProjectCard: React.FC = () => {
             </Button>
           </TooltipTrigger>
           <TooltipContent>
-            Trial Plan limitations.
-            <br /> Upgrade for full feature access.
+            อยู่ในขั้นทดลองใช้งาน
+            <br /> อัปเกรดเพื่อปลดล็อกฟังก์ชันต่างๆ
           </TooltipContent>
         </Tooltip>
-        <CardDescription>remaining 1</CardDescription>
+        <CardDescription>
+          สามารถสร้างได้อีก
+          <br /> 1 โปรเจกต์
+        </CardDescription>
       </CardFooter>
     </Card>
   );

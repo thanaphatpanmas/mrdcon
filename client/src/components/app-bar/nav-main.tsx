@@ -1,6 +1,7 @@
 'use client';
 
 import { type LucideIcon, Lock, PlusCircleIcon } from 'lucide-react';
+import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import {
@@ -31,11 +32,14 @@ export function NavMain({
         <SidebarMenu>
           <SidebarMenuItem className='flex items-center gap-2'>
             <SidebarMenuButton
+              asChild
               tooltip='New Project'
-              className='bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground active:bg-primary/90 active:text-primary-foreground min-w-8 duration-200 ease-linear'
+              className='animate-fade-in min-w-8 bg-primary text-primary-foreground transition-transform duration-300 ease-linear hover:scale-105 hover:bg-primary/90 hover:text-primary-foreground hover:shadow-lg active:bg-primary/90 active:text-primary-foreground'
             >
-              <PlusCircleIcon />
-              <span>New Project</span>
+              <Link href='/new-project'>
+                <PlusCircleIcon />
+                เพิ่ม โปรเจกต์ใหม่
+              </Link>
             </SidebarMenuButton>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -49,8 +53,8 @@ export function NavMain({
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
-                Trial Plan limitations.
-                <br /> Upgrade for full feature access.
+                อยู่ในขั้นทดลองใช้งาน
+                <br /> อัปเกรดเพื่อปลดล็อกฟังก์ชันต่างๆ
               </TooltipContent>
             </Tooltip>
           </SidebarMenuItem>

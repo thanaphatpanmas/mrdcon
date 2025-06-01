@@ -2,17 +2,17 @@
 
 import {
   Folder,
-  HelpCircleIcon,
   LayoutDashboardIcon,
   SettingsIcon,
   Stethoscope,
-  Trash,
+  // Trash,
 } from 'lucide-react';
+import Link from 'next/link';
 import * as React from 'react';
 
 import { NavMain } from '@/components/app-bar/nav-main';
 import { NavSecondary } from '@/components/app-bar/nav-secondary';
-import { NavStarred } from '@/components/app-bar/nav-starred';
+// import { NavStarred } from '@/components/app-bar/nav-starred';
 import { NavUser } from '@/components/app-bar/nav-user';
 import {
   Sidebar,
@@ -31,19 +31,19 @@ const data = {
   user: {
     name: 'Entrepreneur',
     email: 'entrepreneur@example.com',
-    avatar: '/avatars/shadcn.jpg',
+    avatar: '',
   },
   navMain: [
     {
-      title: 'Projects',
-      url: 'projects',
+      title: 'โปรเจกต์ทั้งหมด',
+      url: 'project',
       icon: LayoutDashboardIcon,
     },
-    {
-      title: 'Trash',
-      url: 'trash',
-      icon: Trash,
-    },
+    // {
+    //   title: 'Trash',
+    //   url: 'trash',
+    //   icon: Trash,
+    // },
   ],
   starred: [
     {
@@ -59,15 +59,15 @@ const data = {
   ],
   navSecondary: [
     {
-      title: 'Settings',
-      url: 'settings',
+      title: 'ตั้งค่า',
+      url: '',
       icon: SettingsIcon,
     },
-    {
-      title: 'Get Help',
-      url: 'get-help',
-      icon: HelpCircleIcon,
-    },
+    // {
+    //   title: 'Get Help',
+    //   url: 'get-help',
+    //   icon: HelpCircleIcon,
+    // },
   ],
 };
 
@@ -81,17 +81,17 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               asChild
               className='data-[slot=sidebar-menu-button]:!p-1.5'
             >
-              <a href='/'>
-                <Stethoscope className='h-5 w-5' />
+              <Link href=''>
+                <Stethoscope className='size-5' />
                 <span className='text-base font-semibold'>MRDCON</span>
-              </a>
+              </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
         <NavMain items={data.navMain} />
-        <NavStarred items={data.starred} />
+        {/* <NavStarred items={data.starred} /> */}
         <NavSecondary items={data.navSecondary} className='mt-auto' />
       </SidebarContent>
       <SidebarFooter>

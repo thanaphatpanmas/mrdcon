@@ -1,5 +1,4 @@
 'use client';
-
 import {
   CreditCardIcon,
   LogOutIcon,
@@ -8,6 +7,7 @@ import {
   Sun,
   UserCircleIcon,
 } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import { useTheme } from 'next-themes';
 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -36,8 +36,15 @@ export function NavUser({
     avatar: string;
   };
 }) {
+  const router = useRouter();
   const { isMobile } = useSidebar();
   const { theme, setTheme } = useTheme();
+
+  const handleLogout = () => {
+    // TODO: logic การ logout
+
+    router.push('/login');
+  };
 
   return (
     <SidebarMenu>
@@ -54,7 +61,7 @@ export function NavUser({
               </Avatar>
               <div className='grid flex-1 text-left text-sm leading-tight'>
                 <span className='truncate font-medium'>{user.name}</span>
-                <span className='text-muted-foreground truncate text-xs'>
+                <span className='truncate text-xs text-muted-foreground'>
                   {user.email}
                 </span>
               </div>
@@ -75,7 +82,7 @@ export function NavUser({
                 </Avatar>
                 <div className='grid flex-1 text-left text-sm leading-tight'>
                   <span className='truncate font-medium'>{user.name}</span>
-                  <span className='text-muted-foreground truncate text-xs'>
+                  <span className='truncate text-xs text-muted-foreground'>
                     {user.email}
                   </span>
                 </div>
@@ -85,31 +92,31 @@ export function NavUser({
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <UserCircleIcon />
-                Account
+                บัญชี
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <CreditCardIcon />
-                Billing
+                การเงิน
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 {theme === 'dark' ? (
                   <DropdownMenuItem onClick={() => setTheme('Light')}>
                     <Sun />
-                    Light Mode
+                    โหมดสว่าง
                   </DropdownMenuItem>
                 ) : (
                   <DropdownMenuItem onClick={() => setTheme('dark')}>
                     <Moon />
-                    Dark Mode
+                    โหมดมืด
                   </DropdownMenuItem>
                 )}
               </DropdownMenuGroup>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={handleLogout}>
               <LogOutIcon />
-              Log out
+              ออกจากระบบ
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

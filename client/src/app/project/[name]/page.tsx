@@ -45,7 +45,7 @@ export default function ProjectsPage() {
               </h2>
               <div className='mb-2 space-y-1'>
                 <p className='font-medium'>Project: {projectInfo.name}</p>
-                <p className='text-muted-foreground text-sm'>
+                <p className='text-sm text-muted-foreground'>
                   {projectInfo.description}
                 </p>
                 <p className='text-sm'>

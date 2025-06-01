@@ -4,13 +4,16 @@
   "files.eol": "auto",
   "editor.tabSize": 2,
   "editor.detectIndentation": false,
+  "editor.fontSize": 16,
+  "editor.minimap.enabled": false,
+  "editor.minimap.autohide": true,
   "editor.guides.bracketPairs": true,
   "editor.linkedEditing": true,
   "editor.formatOnSave": true,
   "editor.formatOnPaste": true,
   "editor.inlineSuggest.enabled": true,
   "editor.rulers": [],
-  "editor.defaultFormatter": "esbenp.prettier-vscode", // Default formatter for unknown file types
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit"
   },
@@ -19,14 +22,37 @@
   "editor.tabCompletion": "onlySnippets",
   "editor.wordBasedSuggestions": "off",
 
+  // Git Settings
+  "git.autofetch": true,
+  "git.confirmSync": false,
+  "git.enableSmartCommit": true,
+  "git.openRepositoryInParentFolders": "always",
+  "git.ignoreRebaseWarning": true,
+
   // JavaScript/TypeScript Settings
   "javascript.updateImportsOnFileMove.enabled": "always",
   "typescript.updateImportsOnFileMove.enabled": "always",
   "typescript.preferences.importModuleSpecifier": "non-relative",
 
+  // Workbench & UI Settings
+  "workbench.iconTheme": "material-icon-theme",
+  "workbench.editorAssociations": {
+    "*.dcx": "default"
+  },
+  "workbench.activityBar.location": "top",
+  "workbench.editor.empty.hint": "hidden",
+
   // Diff Editor Settings
   "diffEditor.ignoreTrimWhitespace": true,
   "diffEditor.wordWrap": "off",
+
+  // Terminal Settings (Windows Specific)
+  "terminal.integrated.defaultProfile.windows": "Command Prompt",
+  "terminal.integrated.profiles.windows": {
+    "Command Prompt": {
+      "path": "C:\\Windows\\System32\\cmd.exe"
+    }
+  },
 
   // Prettier Settings
   "prettier.printWidth": 100,
@@ -39,8 +65,14 @@
   "prettier.jsxSingleQuote": true,
   "prettier.semi": true,
   "prettier.trailingComma": "all",
+  "prettier.documentSelectors": [
+    "**/*.{js,jsx,ts,tsx,json,css,scss,md,yml,yaml}", // ระบุประเภทไฟล์ที่คุณต้องการให้ Prettier จัดรูปแบบ
+    "**/*.ts",
+    "**/*.tsx"
+  ],
+  "prettier.prettierPath": "./node_modules/prettier",
 
-  // Specific Language Formatters & Settings (Overrides editor.defaultFormatter)
+  // Specific Language Formatters & Settings
   "[css]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
@@ -74,7 +106,8 @@
   "[python]": {
     "editor.defaultFormatter": "ms-python.black-formatter"
   },
-  "isort.args": ["--profile", "black"], // isort setting for Python
+  "isort.args": ["--profile", "black"],
+  "ruff.organizeImports": true,
   "[yaml]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
@@ -87,17 +120,14 @@
   "[plaintext]": {
     "editor.defaultFormatter": "esbenp.prettier-vscode"
   },
-
-  // Extension Specific Settings
-  "python.createEnvironment.trigger": "off", // Python extension setting
   "tailwindCSS.classAttributes": [
     "class",
     "className",
     "classNames",
     "containerClassName"
-  ], // Tailwind CSS extension setting
-  "css.validate": false, // Disable default CSS validation, often useful with Tailwind
-  "github.copilot.nextEditSuggestions.enabled": false, // GitHub Copilot setting
-  "database-client.autoSync": true, // Database client extension setting
-  "path-intellisense.extensionOnImport": true // Path Intellisense extension setting
+  ],
+  "css.validate": false,
+  "github.copilot.nextEditSuggestions.enabled": false,
+  "database-client.autoSync": true,
+  "path-intellisense.extensionOnImport": true
 }

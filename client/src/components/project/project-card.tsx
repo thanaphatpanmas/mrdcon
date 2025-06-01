@@ -49,12 +49,12 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
             project.isStarred && 'fill-yellow-400 text-yellow-400',
           )}
         />
-        <AspectRatio ratio={16 / 9} className='bg-muted shimmer-bg rounded-md'>
+        <AspectRatio ratio={16 / 9} className='shimmer-bg rounded-md bg-muted'>
           <Image
             src=''
             alt='Prototype'
             fill
-            className='h-full w-full rounded-md object-cover'
+            className='size-full rounded-md object-fill shadow-md'
           />
         </AspectRatio>
         <CardTitle className='text-2xl font-semibold tabular-nums'>
@@ -64,19 +64,23 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
           Project description
         </CardDescription>
       </CardHeader>
-      <CardContent className='text-muted-foreground flex flex-col gap-1'>
+      <CardContent className='flex flex-col gap-1 text-muted-foreground'>
         <CardDescription className='flex items-center gap-2'>
           <LayoutDashboardIcon className='size-4' />
-          Components: {project.componentCount}
+          ฟังก์ชันการทำงาน: {project.componentCount}
+        </CardDescription>
+        <CardDescription className='flex items-center gap-2'>
+          <LayoutDashboardIcon className='size-4' />
+          ส่วนประกอบ: {project.componentCount}
         </CardDescription>
         <CardDescription className='flex items-center gap-2'>
           <ListCheck className='size-4' />
-          Requirements: {project.requirementCount}
+          เอกสาร: {project.requirementCount}
         </CardDescription>
       </CardContent>
       <CardFooter className='flex w-full flex-col items-start'>
         <label className='text-sm font-medium'>
-          Progress: {project.progress}%
+          ความคืบหน้า: {project.progress}%
         </label>
         <Progress value={project.progress} className='mt-2 h-3' />
       </CardFooter>

@@ -45,7 +45,7 @@ export function NavStarred({
               <DropdownMenuTrigger asChild>
                 <SidebarMenuAction
                   showOnHover
-                  className='data-[state=open]:bg-accent rounded-sm'
+                  className='rounded-sm data-[state=open]:bg-accent'
                 >
                   <MoreHorizontalIcon />
                   <span className='sr-only'>More</span>
