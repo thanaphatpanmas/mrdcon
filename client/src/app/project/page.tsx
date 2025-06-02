@@ -1,6 +1,8 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+
+import logger from '@/lib/logger';
 
 import { AppSidebar } from '@/components/app-bar/app-sidebar';
 import { NewProjectCard } from '@/components/project/new-project-card';
@@ -9,7 +11,7 @@ import { ProjectCard } from '@/components/project/project-card';
 import { SiteHeader } from '@/components/project/site-header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
 
-import projects from '@/__mocks__/response/projects.json';
+import { getProjects, Project } from '@/app/api/project/route';
 
 const containerVariants = {
   hidden: {},
@@ -27,6 +29,23 @@ const itemVariants = {
 
 export default function ProjectPage() {
   const [isAllProject, setIsAllProject] = useState(true);
+  const [projects, setProjects] = useState<Project[]>([]);
+
+  const fetchProjects = () => {
+    getProjects()
+      .then(setProjects)
+      .catch((err) => logger(err, 'โหลดโปรเจกต์ล้มเหลว:'));
+  };
+
+  useEffect(() => {
+    fetchProjects();
+  }, []);
+
+  useEffect(() => {
+    if (isAllProject) {
+      fetchProjects();
+    }
+  }, [isAllProject]);
 
   return (
     <SidebarProvider open={isAllProject}>
@@ -37,7 +56,7 @@ export default function ProjectPage() {
           <AnimatePresence mode='wait'>
             {isAllProject ? (
               <motion.div
-                key={isAllProject ? 'all-project' : 'new-project-form'}
+                key='all-project' // ✅ ใช้ key แบบ string คงที่
                 initial='hidden'
                 animate='show'
                 exit='hidden'
@@ -55,13 +74,20 @@ export default function ProjectPage() {
                 ))}
               </motion.div>
             ) : (
-              <NewProjectForm
-                containerVariants={containerVariants}
-                itemVariants={itemVariants}
-              />
+              <motion.div
+                key='new-project-form' // ✅ ต้องใช้ key ที่ต่างจากอีกฝั่ง
+                initial='hidden'
+                animate='show'
+                exit='hidden'
+                variants={containerVariants}
+              >
+                <NewProjectForm
+                  containerVariants={containerVariants}
+                  itemVariants={itemVariants}
+                  onSwitch={() => setIsAllProject(true)}
+                />
+              </motion.div>
             )}
-
-            {/* สร้าง Component สำหรับ แสดง new project ให้หน่อย โดย จะแสดง 1.ช่องกรอกชื่ออุปกรณ์ทางการแพทย์ 2.ช่องกรอกการทำงาน/การใช้งาน(โดยให้ช่องกรอกเป็น list ลงไป กดเพิ่มช่องลบช่องได้แต่ลบเหลือ 0 ช่องไม่ได้) 3.ช่องกรอกส่วนประกอบ(โดยให้ช่องกรอกเป็น list ลงไป กดเพิ่มช่องลบช่องได้แต่ลบเหลือ 0 ช่องไม่ได้)  4. มีอินพุตรูปภาพชื่อว่า รูปอุปกรณ์/ต้นแบบ 5. ส่วนที่ใช้โชว์รูปภาพ โดยถ้ายังไม่มีรูปภาพให้ทำการโชว์รูปตัวอย่างถ้ามีแล้วให้เอารูปนั้นมาโชว์ 6. ปุ่มยืนยันสำหรับการกรอกข้อมูล 7. ผลลัพธ์จากการกดยืนยันเป็น ช่องข้อความพารากราฟยาวๆเป็นรูปแบบเอกสาร 8. ปุ่มยืนยันเอกสาร 9. เมื่อยืนยันเอกสารเสร็จจะมีไอคอนdownload ของ 3 เอกสารขึ้นมา 10. progression bar สักที่ เอาไว้โชว์ขั้นตอนโดยแสดงผลแบบ realtime เช่น ถ้ากรอกชื่อแล้วขึ้น 10% โดยสิ่งที่นับเป็น progression คือ  ชื่อ, การทำงาน, ส่วนประบกอบ, รูป,ปุ่มยืนยันแรก,ปุ่มยืนยันเอกสาร */}
           </AnimatePresence>
         </main>
       </SidebarInset>

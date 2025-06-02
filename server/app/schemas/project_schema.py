@@ -28,3 +28,12 @@ class ProjectOut(ProjectBase):
     progress: int
 
     model_config = {"from_attributes": True}
+
+
+class AllProjectOut(ProjectBase):
+    id: int
+    prototype_image: Optional[str]
+    progress: int
+    is_starred: bool
+
+    model_config = {"from_attributes": True}

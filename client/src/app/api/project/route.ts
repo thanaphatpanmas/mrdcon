@@ -9,6 +9,16 @@ interface CreateProjectPayload {
   image: File;
 }
 
+export interface Project {
+  id: number;
+  name: string;
+  functions: string[];
+  components: string[];
+  prototype_image: string;
+  progress: number;
+  is_starred: boolean;
+}
+
 export async function createProject(data: CreateProjectPayload) {
   const token = localStorage.getItem('token');
 
@@ -41,6 +51,31 @@ export async function createProject(data: CreateProjectPayload) {
     return result;
   } catch (error) {
     logger(error, 'ส่งข้อมูลไม่สำเร็จ:');
+    throw error;
+  }
+}
+
+export async function getProjects(): Promise<Project[]> {
+  const token = localStorage.getItem('token');
+  if (!token) throw new Error('ไม่พบ token');
+
+  try {
+    const response = await fetch(`${API_PROJECTS}/user/me`, {
+      method: 'GET',
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('ไม่สามารถโหลดข้อมูลโปรเจกต์ได้');
+    }
+
+    const projects: Project[] = await response.json();
+    logger(projects, 'โหลดโปรเจกต์สำเร็จ:');
+    return projects;
+  } catch (error) {
+    logger(error, 'เกิดข้อผิดพลาดขณะโหลดโปรเจกต์');
     throw error;
   }
 }

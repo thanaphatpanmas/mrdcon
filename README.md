@@ -1,6 +1,6 @@
 # MRDCON
 
-**Medical Device Record Design CONtrol**
+**Medical Record Design Control**
 
 [![Status: Development](https://img.shields.io/badge/Status-Development-yellow)](https://your-badge-url)
 

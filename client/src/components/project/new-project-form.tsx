@@ -1,7 +1,9 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { DownloadIcon, Loader2, Minus, Plus } from 'lucide-react';
+import { ArrowLeft, DownloadIcon, Loader2, Minus, Plus } from 'lucide-react';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 import logger from '@/lib/logger';
 
@@ -20,7 +22,6 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Textarea } from '@/components/ui/textarea';
 
 import { createProject } from '@/app/api/project/route';
 
@@ -38,11 +39,13 @@ const slideUpVariants = {
 interface NewProjectFormProps {
   containerVariants: import('framer-motion').Variants;
   itemVariants: import('framer-motion').Variants;
+  onSwitch: () => void;
 }
 
 export const NewProjectForm = ({
   containerVariants,
   itemVariants,
+  onSwitch,
 }: NewProjectFormProps) => {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const [name, setName] = useState('');
@@ -153,8 +156,13 @@ export const NewProjectForm = ({
           <CardContent className='space-y-2'>
             {/* ชื่อ */}
             <section className='space-y-2'>
-              <Label>ชื่ออุปกรณ์ทางการแพทย์</Label>
-              <Input value={name} onChange={(e) => setName(e.target.value)} />
+              <Label>ชื่อโปรเจกต์</Label>
+              <Input
+                defaultValue='untitled1'
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder='untitled1'
+              />
             </section>
 
             {/* ฟังก์ชัน */}
@@ -167,6 +175,7 @@ export const NewProjectForm = ({
                     onChange={(e) =>
                       updateField(i, e.target.value, functions, setFunctions)
                     }
+                    placeholder='e.g. อุปกรณ์ช่วยบันทึกข้อมูลการหายใจ'
                   />
                   {/* แสดงปุ่มลบ (-) สำหรับทุก field ยกเว้น field สุดท้าย */}
                   {functions.length > 1 && i !== functions.length - 1 && (
@@ -212,6 +221,7 @@ export const NewProjectForm = ({
                     onChange={(e) =>
                       updateField(i, e.target.value, components, setComponents)
                     }
+                    placeholder='e.g. มอเตอร์'
                   />
                   {/* แสดงปุ่มลบ (-) สำหรับทุก field ยกเว้น field สุดท้าย */}
                   {components.length > 1 && i !== components.length - 1 && (
@@ -352,12 +362,14 @@ export const NewProjectForm = ({
                   <CardTitle>ตัวอย่างเอกสาร</CardTitle>
                 </CardHeader>
                 <CardContent className='space-y-4'>
-                  <Textarea
+                  {/* <Textarea
                     ref={textareaRef}
                     value={resultText}
                     readOnly
-                    className='resize-none overflow-hidden'
-                  />
+                  /> */}
+                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                    {resultText}
+                  </ReactMarkdown>
                 </CardContent>
               </Card>
             </motion.div>
@@ -381,7 +393,7 @@ export const NewProjectForm = ({
 
       {/* ไฟล์เอกสารสำหรับดาวน์โหลด */}
       {docConfirmed && (
-        <motion.div variants={itemVariantsY}>
+        <motion.div variants={itemVariantsY} className='space-y-4'>
           <Card>
             <CardHeader>
               <CardTitle>สำเร็จ !</CardTitle>
@@ -408,6 +420,14 @@ export const NewProjectForm = ({
               </Button>
             </CardContent>
           </Card>
+          <Button
+            variant='outline'
+            className='animate-fade-in flex items-center justify-center gap-2 transition-transform duration-300 hover:scale-105'
+            onClick={() => onSwitch()}
+          >
+            <ArrowLeft className='size-4' />
+            ย้อนกลับ
+          </Button>
         </motion.div>
       )}
     </motion.div>

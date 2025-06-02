@@ -36,8 +36,8 @@ class GeminiService:
     def _build_prompt(self) -> str:
         prompt = f"""
         {self.name}
-        {', '.join(self.functions)}
-        {', '.join(self.components)}
+        {", ".join(self.functions)}
+        {", ".join(self.components)}
         """
         return prompt
 

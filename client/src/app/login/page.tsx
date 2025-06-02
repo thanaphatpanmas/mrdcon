@@ -1,23 +1,47 @@
 'use client';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Stethoscope } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useState } from 'react';
 
 import { LoginForm } from '@/components/login/login-form';
 import { RegisterForm } from '@/components/login/register-form';
+
 export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true);
   return (
     <main className='flex min-h-svh flex-col items-center justify-center bg-muted'>
-      <section className='flex w-full max-w-sm flex-col gap-6'>
-        <Link
+      <section className='mb-12 flex w-full max-w-sm flex-col gap-6'>
+        {/* <Link
           href=''
           className='flex items-center gap-2 self-center text-2xl font-medium'
         >
-          <Stethoscope className='size-6' />
+          <section
+            className='relative mx-auto w-full max-w-xs md:max-w-sm lg:max-w-md'
+            style={{ height: '180px' }}
+          >
+            <Image
+              src='/images/icon.png'
+              alt='Prototype'
+              fill
+              className='rounded-md object-contain'
+              priority
+            />
+          </section>
           MRDCON
-        </Link>
+        </Link> */}
+        <section
+          className='relative mx-auto w-full max-w-xs md:max-w-sm lg:max-w-md'
+          style={{ height: '180px' }}
+        >
+          <Image
+            src='/images/icon.png'
+            alt='Prototype'
+            fill
+            className='mt-12 rounded-md object-contain'
+            priority
+          />
+        </section>
         <AnimatePresence mode='wait'>
           <motion.div
             key={isLogin ? 'login' : 'register'}

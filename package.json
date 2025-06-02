@@ -2,7 +2,7 @@
   "name": "mrdcon",
   "private": true,
   "version": "1.0.0",
-  "description": "Medical Device Record Design CONtrol",
+  "description": "Medical Record Design Control",
   "license": "CONFORMITYPE",
   "workspaces": [
     "server",

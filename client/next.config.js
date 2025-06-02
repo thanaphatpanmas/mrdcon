@@ -7,6 +7,10 @@ const nextConfig = {
   reactStrictMode: true,
   swcMinify: true,
 
+  images: {
+    domains: ['localhost'],
+  },
+
   // Uncoment to add domain whitelist
   // images: {
   //   remotePatterns: [

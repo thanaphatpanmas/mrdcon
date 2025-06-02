@@ -1,7 +1,7 @@
 'use client';
 
 import clsx from 'clsx';
-import { LayoutDashboardIcon, ListCheck, Star } from 'lucide-react';
+import { LayoutDashboardIcon, Star } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 
@@ -16,16 +16,7 @@ import {
 } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 
-interface Project {
-  id: number;
-  name: string;
-  componentCount: number;
-  requirementCount: number;
-  progress: number;
-  isStarred: boolean;
-  createdAt: string;
-  userId: number;
-}
+import { Project } from '@/app/api/project/route';
 
 interface Props {
   project: Project;
@@ -46,12 +37,12 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
         <Star
           className={clsx(
             'absolute right-2 top-3 size-4 transition-transform duration-300 hover:scale-125',
-            project.isStarred && 'fill-yellow-400 text-yellow-400',
+            project.is_starred && 'fill-yellow-400 text-yellow-400',
           )}
         />
         <AspectRatio ratio={16 / 9} className='shimmer-bg rounded-md bg-muted'>
           <Image
-            src=''
+            src={'http://localhost:8000' + project.prototype_image}
             alt='Prototype'
             fill
             className='size-full rounded-md object-fill shadow-md'
@@ -67,15 +58,11 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
       <CardContent className='flex flex-col gap-1 text-muted-foreground'>
         <CardDescription className='flex items-center gap-2'>
           <LayoutDashboardIcon className='size-4' />
-          ฟังก์ชันการทำงาน: {project.componentCount}
+          ฟังก์ชันการทำงาน: {project.functions.length} items
         </CardDescription>
         <CardDescription className='flex items-center gap-2'>
           <LayoutDashboardIcon className='size-4' />
-          ส่วนประกอบ: {project.componentCount}
-        </CardDescription>
-        <CardDescription className='flex items-center gap-2'>
-          <ListCheck className='size-4' />
-          เอกสาร: {project.requirementCount}
+          ส่วนประกอบ: {project.components.length} items
         </CardDescription>
       </CardContent>
       <CardFooter className='flex w-full flex-col items-start'>
@@ -87,3 +74,8 @@ export const ProjectCard: React.FC<Props> = ({ project }) => {
     </Card>
   );
 };
+
+/* <CardDescription className='flex items-center gap-2'>
+          <ListCheck className='size-4' />
+          จำนวนครั้งที่เหลือ: 
+        </CardDescription> */

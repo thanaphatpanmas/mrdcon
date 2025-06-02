@@ -4,9 +4,9 @@ import {
   Folder,
   LayoutDashboardIcon,
   SettingsIcon,
-  Stethoscope,
   // Trash,
 } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import * as React from 'react';
 
@@ -82,8 +82,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
               className='data-[slot=sidebar-menu-button]:!p-1.5'
             >
               <Link href=''>
-                <Stethoscope className='size-5' />
-                <span className='text-base font-semibold'>MRDCON</span>
+                {/* <span className='text-base font-semibold'>MRDCON</span> */}
+                <section
+                  className='relative mx-auto w-full max-w-xs md:max-w-sm lg:max-w-md'
+                  style={{ height: '180px' }}
+                >
+                  <Image
+                    src='/images/icon.png'
+                    alt='Prototype'
+                    fill
+                    className='rounded-md object-contain'
+                    priority
+                  />
+                </section>
               </Link>
             </SidebarMenuButton>
           </SidebarMenuItem>

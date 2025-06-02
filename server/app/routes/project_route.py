@@ -7,7 +7,12 @@ import os
 from app.models.models import User
 from app.security import get_current_user
 
-from app.schemas.project_schema import ProjectCreate, ProjectUpdate, ProjectOut
+from app.schemas.project_schema import (
+    ProjectCreate,
+    ProjectUpdate,
+    ProjectOut,
+    AllProjectOut,
+)
 from app.crud import project_crud as crud
 from app.database.session import get_db
 
@@ -29,34 +34,37 @@ async def create_project(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    # * 1. อ่านข้อมูลรูป
+    # 1. อ่านข้อมูลรูป
     ext = prototype_image.filename.split(".")[-1]
     image_bytes = await prototype_image.read()
 
-    # * 2. เซฟไฟล์รูปลง storage
-    # ? UUID filename = f"{uuid.uuid4()}.{ext}"
-    filename = f"prototype_image.{ext}"
+    # 2. เตรียม path สำหรับเซฟไฟล์ในเครื่อง (filesystem path, no leading slash)
     user_folder = f"storage/{current_user.id}"
     os.makedirs(user_folder, exist_ok=True)
-
+    filename = f"prototype_image.{ext}"
     file_path = os.path.join(user_folder, filename)
+
+    # 3. เซฟไฟล์ลง storage
     with open(file_path, "wb") as f:
         f.write(image_bytes)
 
-    # * 3. สร้าง Project
+    # 4. สร้าง Project
     project_data = ProjectCreate(name=name, functions=functions, components=components)
     project = crud.create_project(db, project_in=project_data, user_id=current_user.id)
 
-    # * 4. อัพเดตรูปภาพและ progress
-    project.prototype_image = file_path
+    # 5. กำหนด prototype_image ให้มี / นำหน้า เพื่อใช้ใน URL (อ่านผ่านเว็บได้)
+    project.prototype_image = "/" + file_path.replace(
+        "\\", "/"
+    )  # ป้องกัน path ผิด format ใน Windows ด้วย
+
     project.progress = 66
     db.commit()
 
-    # * 5. เรียก Gemini
+    # 6. เรียก Gemini
     service = GeminiService(name, functions, components, image_bytes)
     result = await service.call_gemini()
 
-    # * 6. อัพเดต doc และ progress
+    # 7. อัพเดต doc และ progress
     project.doc = result
     project.progress = 83
     db.commit()
@@ -74,11 +82,19 @@ async def create_project(
 #     return crud.create_project(db, project_in, current_user.id)
 
 
-@router.get("/user/{user_id}", response_model=List[ProjectOut])
+@router.get(
+    "/user/{user_id}",
+    response_model=List[AllProjectOut],
+)
 def get_user_projects(
-    user_id: int, skip: int = 0, limit: int = 100, db: Session = Depends(get_db)
+    skip: int = 0,
+    limit: int = 100,
+    db: Session = Depends(get_db),
+    current_user: User = Depends(get_current_user),
 ):
-    return crud.get_projects_by_user(db, user_id=user_id, skip=skip, limit=limit)
+    return crud.get_projects_by_user(
+        db, user_id=current_user.id, skip=skip, limit=limit
+    )
 
 
 @router.get("/{project_id}", response_model=ProjectOut)
