@@ -19,7 +19,5 @@ module.exports = {
     ],
     'scope-enum': [2, 'always', ['root', 'server', 'client']],
     'subject-case': [2, 'never', ['start-case', 'pascal-case']],
-    'header-max-length': [0],
-    'body-max-line-length': [0],
   },
 };

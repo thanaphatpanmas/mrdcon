@@ -1,8 +1,11 @@
-# MRDCON
+# MRDCON (Medical Record Design Control)
 
-**Medical Record Design Control**
+[![Status: Development](https://img.shields.io/badge/Status-Development-yellow)]()
+[![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
 
-[![Status: Development](https://img.shields.io/badge/Status-Development-yellow)](https://your-badge-url)
+> A web-based platform for designing and managing standardized medical record documents for clinical quality and compliance.
+
+---
 
 ## ✨ Root Workspace ✨
 
@@ -18,7 +21,9 @@ pnpm install
 docker compose up -d
 ```
 
-## Tech Stack 🚀
+---
+
+## 🛠️ Tech Stack
 
 | Technology | Icon                                                                                                              |
 | ---------- | ----------------------------------------------------------------------------------------------------------------- |
@@ -28,9 +33,22 @@ docker compose up -d
 | FastAPI    | ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)          |
 | PostgreSQL | ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-336791?style=for-the-badge&logo=postgresql&logoColor=white) |
 
+---
+
+## ⚠️ License Notice
+
+This project is **proprietary software** and **not open source**.  
+All rights are reserved by the copyright holder.
+
+You **may not** copy, modify, distribute, or use this software without explicit permission from the owner.
+
+---
+
 ## 📚 Pre-Commit 📚
 
 - please read commitlint.config.js
+
+---
 
 ## 🌿 Branch Workflow
 
