@@ -2,6 +2,8 @@
 
 [![Status: Development](https://img.shields.io/badge/Status-Development-yellow)]()
 [![License: Proprietary](https://img.shields.io/badge/License-Proprietary-red.svg)](LICENSE)
+[![Platform: Web](https://img.shields.io/badge/Platform-Web-blue)]()
+[![Version](https://img.shields.io/github/v/release/ARTTTT-TTTT/mrdcon)](https://github.com/ARTTTT-TTTT/mrdcon/releases)
 
 > A web-based platform for designing and managing standardized medical record documents for clinical quality and compliance.
 
