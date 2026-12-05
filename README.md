@@ -1,30 +1,46 @@
-# MRDCON (Medical Record Design Control)
+# MRDCON · Medical Record Design Control
 
 A web app for designing and managing standardized medical record documents for clinical quality and compliance.
 
-**Project context:** Academic project. No longer in active development.
+> **Status** · Academic project · Discontinued
 
 ## Tech Stack
 
-TypeScript, Next.js, Python, FastAPI, and PostgreSQL.
+TypeScript, Next.js, Python 3.11, FastAPI, PostgreSQL, and Alembic.
 
 ## Getting Started
 
-Copy [.env.example](.env.example) to `.env` and configure PostgreSQL. From the repository root, install the workspace dependencies and start the database:
+Use Node.js 20, pnpm, Docker Compose, and Python 3.11 with Poetry. Copy the [root environment example](.env.example) to `.env`, configure PostgreSQL, then run from the repository root:
 
 ```bash
 pnpm install
 docker compose up -d
 ```
 
-Use the [client guide](client/README.md) to start the web app and the [server guide](server/README.md) to set up Python 3.11, install dependencies, and apply database migrations.
+Copy [server/.env.example](server/.env.example) to `server/.env` and set the matching database settings. From the repository root, install the API dependencies, apply the tracked migrations, and start the API:
+
+```bash
+cd server
+poetry install
+poetry run alembic upgrade head
+poetry run fastapi dev
+```
+
+Copy the [client environment example](client/.env.example) to `client/.env.local` and point the client at the API. In a separate terminal from the repository root, run:
+
+```bash
+cd client
+pnpm start
+```
+
+Open `http://localhost:3000`. For more setup detail, see the [client guide](client/README.md) and [server guide](server/README.md).
 
 ## Project Structure
 
-- [client/](client/) — Web app.
+- [client/](client/) — Medical record design interface.
 - [server/](server/) — API and migrations.
 - [docker-compose.yml](docker-compose.yml) — Local PostgreSQL service.
 
-## Original Development Workflow
+## Development History
 
-Development branched from `dev` and used `feature/<module>/<task-name>`, `fix/<module>/<description>`, `hotfix/<module>/<critical-issue>`, `refactor/<module>/<description>`, or `ci/<system>/<task>`. See [commitlint.config.js](commitlint.config.js) for the commit message rules.
+Work branched from `dev`. The original branch prefixes were `feature/`, `fix/`, `hotfix/`, `refactor/`, and `ci/`. [Commit message rules](commitlint.config.js).
